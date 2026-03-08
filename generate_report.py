@@ -4,6 +4,7 @@ import os
 
 from monitor.metrics import compute_precision, compute_data_loss, compute_noise
 from monitor.quality_classifier import classify_quality
+from monitor.alerts import get_recommendation
 
 
 def generate_report(file_path):
@@ -22,10 +23,7 @@ def generate_report(file_path):
 
     quality = classify_quality(metrics)
 
-    recommendation = "None"
-
-    if quality == "POOR":
-        recommendation = "Recalibrate eye tracker"
+    recommendation = get_recommendation(metrics)
 
     report = {
         "precision": precision,

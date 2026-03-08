@@ -1,6 +1,16 @@
 alert_counter = 0
 
 
+def get_recommendation(metrics):
+    if metrics["data_loss"] > 0.2:
+        return "Check camera visibility"
+    if metrics["noise"] > 30:
+        return "Improve lighting conditions"
+    if metrics["precision"] > 25:
+        return "Recalibrate eye tracker"
+    return "Tracking stable"
+
+
 def check_quality_alert(metrics):
 
     global alert_counter
@@ -12,4 +22,4 @@ def check_quality_alert(metrics):
 
     if alert_counter >= 3:
         print("⚠ Persistent tracking issue detected")
-        print("Recommendation: Recalibrate eye tracker")
+        print(f"Recommendation: {metrics.get('recommendation', 'Recalibrate eye tracker')}")
